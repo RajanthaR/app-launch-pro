@@ -4,17 +4,31 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import Layout from "./components/Layout";
 import Home from "./pages/Home";
-
+import Roadmap from "./pages/Roadmap";
+import Guide from "./pages/Guide";
+import Checklist from "./pages/Checklist";
+import ASO from "./pages/ASO";
+import TimelineEstimator from "./pages/TimelineEstimator";
+import AIAssistant from "./pages/AIAssistant";
+import Profile from "./pages/Profile";
 
 function Router() {
   return (
-    <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
-      <Route component={NotFound} />
-    </Switch>
+    <Layout>
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/roadmap" component={Roadmap} />
+        <Route path="/guide" component={Guide} />
+        <Route path="/checklist" component={Checklist} />
+        <Route path="/aso" component={ASO} />
+        <Route path="/timeline" component={TimelineEstimator} />
+        <Route path="/assistant" component={AIAssistant} />
+        <Route path="/profile" component={Profile} />
+        <Route component={NotFound} />
+      </Switch>
+    </Layout>
   );
 }
 
@@ -27,7 +41,7 @@ function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider
-        defaultTheme="light"
+        defaultTheme="dark"
         // switchable
       >
         <TooltipProvider>
